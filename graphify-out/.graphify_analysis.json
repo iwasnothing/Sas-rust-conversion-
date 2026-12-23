@@ -1,0 +1,152 @@
+{
+  "communities": {
+    "0": [
+      "datetime",
+      "duckdb",
+      "fixtures_gen_samples",
+      "fixtures_gen_samples_rationale_2",
+      "os",
+      "pandas",
+      "pathlib",
+      "re"
+    ],
+    "1": [
+      "fixtures_gen_samples_extract_warnings",
+      "fixtures_gen_samples_instrument_sas",
+      "fixtures_gen_samples_main",
+      "fixtures_gen_samples_opensas_version",
+      "fixtures_gen_samples_rationale_327",
+      "json",
+      "subprocess",
+      "tempfile"
+    ],
+    "2": [
+      "csv",
+      "fixtures_gen_samples_git_rev",
+      "fixtures_gen_samples_prepare_scenario_inputs",
+      "fixtures_gen_samples_rationale_91",
+      "fixtures_gen_samples_write_csv",
+      "path",
+      "shutil"
+    ],
+    "3": [
+      "fixtures_gen_samples_csv_to_parquet",
+      "fixtures_gen_samples_rationale_182",
+      "fixtures_gen_samples_rationale_258",
+      "fixtures_gen_samples_stat_file_to_parquet",
+      "pyarrow",
+      "pyarrow_parquet",
+      "pyreadstat"
+    ]
+  },
+  "cohesion": {
+    "0": 0.25,
+    "1": 0.2857142857142857,
+    "2": 0.3333333333333333,
+    "3": 0.3333333333333333
+  },
+  "gods": [
+    {
+      "id": "fixtures_gen_samples_main",
+      "label": "main()",
+      "degree": 14
+    },
+    {
+      "id": "fixtures_gen_samples_csv_to_parquet",
+      "label": "csv_to_parquet()",
+      "degree": 8
+    },
+    {
+      "id": "fixtures_gen_samples_stat_file_to_parquet",
+      "label": "stat_file_to_parquet()",
+      "degree": 7
+    },
+    {
+      "id": "fixtures_gen_samples_prepare_scenario_inputs",
+      "label": "prepare_scenario_inputs()",
+      "degree": 6
+    },
+    {
+      "id": "fixtures_gen_samples_git_rev",
+      "label": "git_rev()",
+      "degree": 4
+    },
+    {
+      "id": "fixtures_gen_samples_write_csv",
+      "label": "write_csv()",
+      "degree": 4
+    },
+    {
+      "id": "fixtures_gen_samples_instrument_sas",
+      "label": "instrument_sas()",
+      "degree": 3
+    },
+    {
+      "id": "fixtures_gen_samples_opensas_version",
+      "label": "opensas_version()",
+      "degree": 3
+    },
+    {
+      "id": "fixtures_gen_samples_extract_warnings",
+      "label": "extract_warnings()",
+      "degree": 2
+    },
+    {
+      "id": "fixtures_gen_samples_rationale_2",
+      "label": "Mode 0 (capture-trace) + Mode 1 Step 1 (lineage pre-processor) for all 12…",
+      "degree": 1
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "csv_to_parquet()",
+      "source_files": [
+        "fixtures/gen_samples.py",
+        "fixtures/gen_samples.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 3"
+    },
+    {
+      "source": "main()",
+      "target": "git_rev()",
+      "source_files": [
+        "fixtures/gen_samples.py",
+        "fixtures/gen_samples.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 2"
+    },
+    {
+      "source": "csv_to_parquet()",
+      "target": "csv",
+      "source_files": [
+        "fixtures/gen_samples.py",
+        ""
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 3 → community 2"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `main()` connect `main` to `gen_samples.py`, `prepare_scenario_inputs`, `csv_to_parquet`?",
+      "why": "High betweenness centrality (0.144) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `csv_to_parquet()` connect `csv_to_parquet` to `gen_samples.py`, `main`, `prepare_scenario_inputs`?",
+      "why": "High betweenness centrality (0.090) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `stat_file_to_parquet()` connect `csv_to_parquet` to `gen_samples.py`, `main`, `prepare_scenario_inputs`?",
+      "why": "High betweenness centrality (0.085) - this node is a cross-community bridge."
+    }
+  ]
+}

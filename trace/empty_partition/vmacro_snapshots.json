@@ -1,0 +1,10 @@
+{
+  "scenario": "empty_partition",
+  "snapshots": [
+    {
+      "scope": "GLOBAL",
+      "name": "SCENARIO",
+      "value": "empty_partition"
+    }
+  ]
+}

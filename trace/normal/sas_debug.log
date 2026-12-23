@@ -1,0 +1,64 @@
+/* ===== csv_numsort (normal) rc=0 ===== */
+
+/* ===== dm (normal) rc=0 ===== */
+TRACE_PDV|step=dm_derive|n=1 |USUBJID=DEMO-001-NL01-A101 AGE=53 ARMCD=PBO ARM=Placebo
+TRACE_PDV|step=dm_derive|n=2 |USUBJID=DEMO-001-NL01-A102 AGE=37 ARMCD=ACT ARM=Active 10 mg
+TRACE_PDV|step=dm_derive|n=3 |USUBJID=DEMO-001-BE02-B201 AGE=. ARMCD=ACT ARM=Active 10 mg
+TRACE_PDV|step=dm_derive|n=4 |USUBJID=DEMO-001-BE02-B202 AGE=30 ARMCD=PBO ARM=Placebo
+
+/* ===== errgate_diskkeep (normal) rc=1 ===== */
+ERROR: label nowhere is not defined
+WARNING: Data set TARGET.SURVIVOR was not replaced because this step was stopped
+NOTE: The SAS System stopped processing this step because of errors.
+
+/* ===== errgate_notreplaced (normal) rc=1 ===== */
+ERROR: label nowhere is not defined
+WARNING: Data set TARGET.KEEPER was not replaced because this step was stopped
+NOTE: The SAS System stopped processing this step because of errors.
+
+/* ===== errgate_stoppedschema (normal) rc=1 ===== */
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: The variable nope in the DROP, KEEP, or RENAME list has never been referenced
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: No input data sets available for WHERE statement.
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: Character length cannot be used with numeric variable i.
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: The LEAVE statement is not valid outside of a DO loop.
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+NOTE: The SAS System stopped processing this step because of errors.
+ERROR: label nowhere is not defined
+WARNING: Data set T.KEEPER was not replaced because this step was stopped
+NOTE: The SAS System stopped processing this step because of errors.
+
+/* ===== infile_file (normal) rc=0 ===== */
+TRACE_PDV|step=infile_roundtrip|n=1 |name=Ann age=30 line=Ann,30
+TRACE_PDV|step=infile_roundtrip|n=2 |name=Bob age=25 line=Bob,25
+TRACE_PDV|step=infile_roundtrip|n=3 |name=Cy age=40 line=Cy,40
+
+/* ===== libname_dir (normal) rc=0 ===== */
+
+/* ===== proc_datasets (normal) rc=0 ===== */
+
+/* ===== sas7bdat_read (normal) rc=0 ===== */
+
+/* ===== sql_bestfmt (normal) rc=0 ===== */
+
+/* ===== sql_ordercase (normal) rc=0 ===== */
+
+/* ===== xport_read (normal) rc=0 ===== */
+

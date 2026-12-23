@@ -1,0 +1,10 @@
+{
+  "scenario": "edge_nulls_dups",
+  "snapshots": [
+    {
+      "scope": "GLOBAL",
+      "name": "SCENARIO",
+      "value": "edge_nulls_dups"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "total": 256,
+  "passed": 85,
+  "failed": 0,
+  "skipped": 171,
+  "skip_reasons": {
+    "complex_input_format": 7,
+    "data_step_do_loop": 5,
+    "data_step_without_datalines": 11,
+    "dictionary_metadata_view": 2,
+    "duckdb_select_gap": 12,
+    "duckdb_sql_dialect_gap": 14,
+    "macro_definition": 11,
+    "macro_reference": 12,
+    "macro_variable": 2,
+    "mixed_proc_contents": 14,
+    "mixed_proc_means": 1,
+    "mixed_proc_sort": 3,
+    "multi_output_listing": 40,
+    "no_proc_sql_found": 1,
+    "non_numeric_datalines_value": 2,
+    "non_tabular_listing_format": 3,
+    "options_missing_char": 1,
+    "sas_calculated_alias": 9,
+    "sas_contains_op": 5,
+    "sas_dataset_option": 4,
+    "sas_date_format": 1,
+    "sas_monotonic_fn": 1,
+    "sas_sql_reset": 1,
+    "title_footnote_listing": 9
+  },
+  "failures": []
+}

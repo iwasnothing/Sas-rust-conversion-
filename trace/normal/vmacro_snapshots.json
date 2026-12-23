@@ -1,0 +1,10 @@
+{
+  "scenario": "normal",
+  "snapshots": [
+    {
+      "scope": "GLOBAL",
+      "name": "SCENARIO",
+      "value": "normal"
+    }
+  ]
+}

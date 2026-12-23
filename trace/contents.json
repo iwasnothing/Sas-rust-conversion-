@@ -1,0 +1,904 @@
+{
+  "inputs.csv_numsort__nums": {
+    "nobs": 3,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "val",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.csv_numsort__sorted": {
+    "nobs": 3,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "val",
+        "type": "string"
+      }
+    ]
+  },
+  "inputs.dm__subjects": {
+    "nobs": 4,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "PATNO",
+        "type": "string"
+      },
+      {
+        "name": "CENTER",
+        "type": "string"
+      },
+      {
+        "name": "CTRY",
+        "type": "string"
+      },
+      {
+        "name": "DOB",
+        "type": "string"
+      },
+      {
+        "name": "CONSENT",
+        "type": "string"
+      },
+      {
+        "name": "FIRSTDOSE",
+        "type": "string"
+      },
+      {
+        "name": "LASTDOSE",
+        "type": "string"
+      },
+      {
+        "name": "GENDER",
+        "type": "string"
+      },
+      {
+        "name": "RACE",
+        "type": "string"
+      },
+      {
+        "name": "ETHN",
+        "type": "string"
+      },
+      {
+        "name": "ARMCODE",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.dm__dm": {
+    "nobs": 4,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "STUDYID",
+        "type": "string"
+      },
+      {
+        "name": "DOMAIN",
+        "type": "string"
+      },
+      {
+        "name": "USUBJID",
+        "type": "string"
+      },
+      {
+        "name": "SUBJID",
+        "type": "string"
+      },
+      {
+        "name": "RFSTDTC",
+        "type": "string"
+      },
+      {
+        "name": "RFENDTC",
+        "type": "string"
+      },
+      {
+        "name": "RFXSTDTC",
+        "type": "string"
+      },
+      {
+        "name": "RFXENDTC",
+        "type": "string"
+      },
+      {
+        "name": "RFICDTC",
+        "type": "string"
+      },
+      {
+        "name": "SITEID",
+        "type": "string"
+      },
+      {
+        "name": "BRTHDTC",
+        "type": "string"
+      },
+      {
+        "name": "AGE",
+        "type": "float64"
+      },
+      {
+        "name": "AGEU",
+        "type": "string"
+      },
+      {
+        "name": "SEX",
+        "type": "string"
+      },
+      {
+        "name": "RACE",
+        "type": "string"
+      },
+      {
+        "name": "ETHNIC",
+        "type": "string"
+      },
+      {
+        "name": "ARMCD",
+        "type": "string"
+      },
+      {
+        "name": "ARM",
+        "type": "string"
+      },
+      {
+        "name": "ACTARMCD",
+        "type": "string"
+      },
+      {
+        "name": "ACTARM",
+        "type": "string"
+      },
+      {
+        "name": "COUNTRY",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_diskkeep__survivor": {
+    "nobs": 3,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "k",
+        "type": "string"
+      },
+      {
+        "name": "v",
+        "type": "float64"
+      }
+    ]
+  },
+  "stages.errgate_notreplaced__fresh": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "fa",
+        "type": "string"
+      },
+      {
+        "name": "fb",
+        "type": "float64"
+      }
+    ]
+  },
+  "stages.errgate_notreplaced__keeper": {
+    "nobs": 3,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "k",
+        "type": "string"
+      },
+      {
+        "name": "v",
+        "type": "float64"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c1": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "fa",
+        "type": "string"
+      },
+      {
+        "name": "fb",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c10": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "i",
+        "type": "string"
+      },
+      {
+        "name": "c",
+        "type": "string"
+      },
+      {
+        "name": "y",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c11": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "y",
+        "type": "string"
+      },
+      {
+        "name": "i",
+        "type": "string"
+      },
+      {
+        "name": "c",
+        "type": "string"
+      },
+      {
+        "name": "z",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c12": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "r",
+        "type": "string"
+      },
+      {
+        "name": "f",
+        "type": "string"
+      },
+      {
+        "name": "k2",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c13": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "name": "k",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c2": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "fa",
+        "type": "string"
+      },
+      {
+        "name": "fb",
+        "type": "string"
+      },
+      {
+        "name": "y",
+        "type": "string"
+      },
+      {
+        "name": "z",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c3a": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "x",
+        "type": "string"
+      },
+      {
+        "name": "q",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c3b": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "x",
+        "type": "string"
+      },
+      {
+        "name": "q",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c4": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "fa",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c5": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "i",
+        "type": "string"
+      },
+      {
+        "name": "c",
+        "type": "string"
+      },
+      {
+        "name": "l",
+        "type": "string"
+      },
+      {
+        "name": "x",
+        "type": "string"
+      },
+      {
+        "name": "w",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c6": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "y",
+        "type": "string"
+      },
+      {
+        "name": "q",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c7": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "a",
+        "type": "string"
+      },
+      {
+        "name": "b",
+        "type": "string"
+      },
+      {
+        "name": "z",
+        "type": "string"
+      },
+      {
+        "name": "t",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c8": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "ga",
+        "type": "string"
+      },
+      {
+        "name": "k",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__c9": {
+    "nobs": 0,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "x",
+        "type": "string"
+      },
+      {
+        "name": "y",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.errgate_stoppedschema__keeper": {
+    "nobs": 1,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "k",
+        "type": "float64"
+      }
+    ]
+  },
+  "inputs.infile_file__people": {
+    "nobs": 3,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "age",
+        "type": "float64"
+      }
+    ]
+  },
+  "stages.infile_file__people": {
+    "nobs": 3,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "age",
+        "type": "float64"
+      }
+    ]
+  },
+  "inputs.libname_dir__te": {
+    "nobs": 5,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "STUDYID",
+        "type": "large_string"
+      },
+      {
+        "name": "DOMAIN",
+        "type": "large_string"
+      },
+      {
+        "name": "ETCD",
+        "type": "large_string"
+      },
+      {
+        "name": "ELEMENT",
+        "type": "large_string"
+      },
+      {
+        "name": "TESTRL",
+        "type": "large_string"
+      },
+      {
+        "name": "TEDUR",
+        "type": "large_string"
+      }
+    ]
+  },
+  "stages.libname_dir__te": {
+    "nobs": 5,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "STUDYID",
+        "type": "string"
+      },
+      {
+        "name": "DOMAIN",
+        "type": "string"
+      },
+      {
+        "name": "ETCD",
+        "type": "string"
+      },
+      {
+        "name": "ELEMENT",
+        "type": "string"
+      },
+      {
+        "name": "TESTRL",
+        "type": "string"
+      },
+      {
+        "name": "TEDUR",
+        "type": "string"
+      }
+    ]
+  },
+  "inputs.proc_datasets__base": {
+    "nobs": 2,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "x",
+        "type": "float64"
+      }
+    ]
+  },
+  "inputs.proc_datasets__extra": {
+    "nobs": 2,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "x",
+        "type": "float64"
+      }
+    ]
+  },
+  "inputs.proc_datasets__tmp": {
+    "nobs": 1,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "x",
+        "type": "float64"
+      }
+    ]
+  },
+  "stages.proc_datasets__proc_datasets": {
+    "nobs": 4,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "id",
+        "type": "float64"
+      },
+      {
+        "name": "score",
+        "type": "float64"
+      }
+    ]
+  },
+  "inputs.sas7bdat_read__te": {
+    "nobs": 2,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "STUDYID",
+        "type": "string"
+      },
+      {
+        "name": "DOMAIN",
+        "type": "string"
+      },
+      {
+        "name": "ETCD",
+        "type": "string"
+      },
+      {
+        "name": "ELEMENT",
+        "type": "string"
+      },
+      {
+        "name": "TESTRL",
+        "type": "string"
+      },
+      {
+        "name": "TEENRL",
+        "type": "string"
+      }
+    ]
+  },
+  "stages.sas7bdat_read__te": {
+    "nobs": 2,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "STUDYID",
+        "type": "string"
+      },
+      {
+        "name": "DOMAIN",
+        "type": "string"
+      },
+      {
+        "name": "ETCD",
+        "type": "string"
+      },
+      {
+        "name": "ELEMENT",
+        "type": "string"
+      },
+      {
+        "name": "TESTRL",
+        "type": "string"
+      },
+      {
+        "name": "TEENRL",
+        "type": "string"
+      }
+    ]
+  },
+  "inputs.sql_bestfmt__d": {
+    "nobs": 8,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "g",
+        "type": "string"
+      },
+      {
+        "name": "v",
+        "type": "float64"
+      }
+    ]
+  },
+  "stages.sql_bestfmt__sql_bestfmt": {
+    "nobs": 3,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "g",
+        "type": "string"
+      },
+      {
+        "name": "m",
+        "type": "float64"
+      },
+      {
+        "name": "s",
+        "type": "float64"
+      },
+      {
+        "name": "third",
+        "type": "float64"
+      }
+    ]
+  },
+  "inputs.sql_ordercase__d": {
+    "nobs": 5,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "x",
+        "type": "float64"
+      }
+    ]
+  },
+  "stages.sql_ordercase__sql_ordercase": {
+    "nobs": 5,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "x",
+        "type": "float64"
+      },
+      {
+        "name": "k",
+        "type": "float64"
+      }
+    ]
+  },
+  "inputs.xport_read__te": {
+    "nobs": 5,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "STUDYID",
+        "type": "large_string"
+      },
+      {
+        "name": "DOMAIN",
+        "type": "large_string"
+      },
+      {
+        "name": "ETCD",
+        "type": "large_string"
+      },
+      {
+        "name": "ELEMENT",
+        "type": "large_string"
+      },
+      {
+        "name": "TESTRL",
+        "type": "large_string"
+      },
+      {
+        "name": "TEDUR",
+        "type": "large_string"
+      }
+    ]
+  },
+  "stages.xport_read__te": {
+    "nobs": 5,
+    "columns": [
+      {
+        "name": "_sas_row_id",
+        "type": "int64"
+      },
+      {
+        "name": "STUDYID",
+        "type": "string"
+      },
+      {
+        "name": "DOMAIN",
+        "type": "string"
+      },
+      {
+        "name": "ETCD",
+        "type": "string"
+      },
+      {
+        "name": "ELEMENT",
+        "type": "string"
+      },
+      {
+        "name": "TESTRL",
+        "type": "string"
+      },
+      {
+        "name": "TEDUR",
+        "type": "string"
+      }
+    ]
+  }
+}

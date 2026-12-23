@@ -1,0 +1,12 @@
+[package]
+name = "opensas-steps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+duckdb.workspace = true
+opensas-sas-compat = { path = "../opensas-sas-compat" }
+serde.workspace = true
+serde_json.workspace = true

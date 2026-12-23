@@ -1,0 +1,270 @@
+{
+  "upstream_commit": "ae194d75cf935274d57349e7fc518a10001b9095",
+  "unexecuted_macro_branches": [],
+  "steps": [
+    {
+      "step_id": "csv_numsort",
+      "sas_file": "trace/instrumented/csv_numsort/program.sas",
+      "sas_constructs": [
+        "LIBNAME",
+        "PROC SORT BY id"
+      ],
+      "classification": "duckdb_sql",
+      "sql_stage": "sql/01_csv_numsort.sql",
+      "inputs": [
+        "inputs/csv_numsort__nums.parquet"
+      ],
+      "outputs": [
+        "stages/csv_numsort__sorted.parquet"
+      ],
+      "by_keys": [
+        "id"
+      ],
+      "notes": "Numeric ascending sort with SAS missing (NULL) first (-infinity)."
+    },
+    {
+      "step_id": "dm",
+      "sas_file": "trace/instrumented/dm/program.sas",
+      "sas_constructs": [
+        "DATA step",
+        "LENGTH",
+        "SET",
+        "CATX",
+        "INPUT/PUT yymmdd10.",
+        "YRDIF ACT/ACT",
+        "FLOOR",
+        "UPCASE/STRIP",
+        "SELECT/WHEN",
+        "LABEL",
+        "DROP"
+      ],
+      "classification": "rust_stateful_step",
+      "rust_step": "dm_derive",
+      "inputs": [
+        "inputs/dm__subjects.parquet",
+        "trace/formats/armcd.parquet"
+      ],
+      "outputs": [
+        "stages/dm__dm.parquet"
+      ],
+      "by_keys": [],
+      "notes": "SDTM DM derivation using SAS YRDIF('ACT/ACT'), 1960-01-01 date parsing/validation, and PROC FORMAT $ARMCD lookup."
+    },
+    {
+      "step_id": "infile_file",
+      "sas_file": "trace/instrumented/infile_file/program.sas",
+      "sas_constructs": [
+        "DATA _NULL_",
+        "INFILE DLM=','",
+        "INPUT",
+        "CATX",
+        "FILE",
+        "PUT"
+      ],
+      "classification": "rust_stateful_step",
+      "rust_step": "infile_roundtrip",
+      "inputs": [
+        "inputs/infile_file__people.parquet"
+      ],
+      "outputs": [
+        "stages/infile_file__people.parquet"
+      ],
+      "by_keys": [],
+      "notes": "Row-by-row delimited text INFILE/FILE round-trip via streaming Arrow transform."
+    },
+    {
+      "step_id": "libname_dir",
+      "sas_file": "trace/instrumented/libname_dir/program.sas",
+      "sas_constructs": [
+        "LIBNAME ACCESS=READONLY",
+        "DATA",
+        "SET (XPORT)"
+      ],
+      "classification": "duckdb_sql",
+      "sql_stage": "sql/02_libname_dir.sql",
+      "inputs": [
+        "inputs/libname_dir__te.parquet"
+      ],
+      "outputs": [
+        "stages/libname_dir__te.parquet"
+      ],
+      "by_keys": [],
+      "notes": "Directory LIBNAME auto-discovered XPORT table pass-through."
+    },
+    {
+      "step_id": "proc_datasets",
+      "sas_file": "trace/instrumented/proc_datasets/program.sas",
+      "sas_constructs": [
+        "DATA/SET",
+        "PROC DATASETS",
+        "APPEND",
+        "MODIFY RENAME/LABEL/FORMAT",
+        "DELETE",
+        "CHANGE"
+      ],
+      "classification": "duckdb_sql",
+      "sql_stage": "sql/03_proc_datasets.sql",
+      "inputs": [
+        "inputs/proc_datasets__base.parquet",
+        "inputs/proc_datasets__extra.parquet",
+        "inputs/proc_datasets__tmp.parquet"
+      ],
+      "outputs": [
+        "stages/proc_datasets__proc_datasets.parquet"
+      ],
+      "by_keys": [],
+      "notes": "UNION ALL base+extra, rename x->score, drop scratch tmp."
+    },
+    {
+      "step_id": "sas7bdat_read",
+      "sas_file": "trace/instrumented/sas7bdat_read/program.sas",
+      "sas_constructs": [
+        "LIBNAME (.sas7bdat)",
+        "DATA",
+        "SET"
+      ],
+      "classification": "duckdb_sql",
+      "sql_stage": "sql/04_sas7bdat_read.sql",
+      "inputs": [
+        "inputs/sas7bdat_read__te.parquet"
+      ],
+      "outputs": [
+        "stages/sas7bdat_read__te.parquet"
+      ],
+      "by_keys": [],
+      "notes": "SAS7BDAT table ingestion and pass-through."
+    },
+    {
+      "step_id": "sql_bestfmt",
+      "sas_file": "trace/instrumented/sql_bestfmt/program.sas",
+      "sas_constructs": [
+        "DATA/SET",
+        "PROC SQL",
+        "AVG",
+        "SUM",
+        "GROUP BY",
+        "ORDER BY",
+        "BEST12."
+      ],
+      "classification": "duckdb_sql",
+      "sql_stage": "sql/05_sql_bestfmt.sql",
+      "inputs": [
+        "inputs/sql_bestfmt__d.parquet"
+      ],
+      "outputs": [
+        "stages/sql_bestfmt__sql_bestfmt.parquet"
+      ],
+      "by_keys": [
+        "g"
+      ],
+      "notes": "Grouped AVG/SUM/AVG/3 aggregation ordered by g with BEST12. formatting parity."
+    },
+    {
+      "step_id": "sql_ordercase",
+      "sas_file": "trace/instrumented/sql_ordercase/program.sas",
+      "sas_constructs": [
+        "DATA/SET",
+        "PROC SQL",
+        "CASE WHEN",
+        "ORDER BY CASE"
+      ],
+      "classification": "duckdb_sql",
+      "sql_stage": "sql/06_sql_ordercase.sql",
+      "inputs": [
+        "inputs/sql_ordercase__d.parquet"
+      ],
+      "outputs": [
+        "stages/sql_ordercase__sql_ordercase.parquet"
+      ],
+      "by_keys": [
+        "k",
+        "x"
+      ],
+      "notes": "PROC SQL ORDER BY CASE WHEN x > 20 THEN 1 ELSE 2 END, x (NULLS FIRST)."
+    },
+    {
+      "step_id": "xport_read",
+      "sas_file": "trace/instrumented/xport_read/program.sas",
+      "sas_constructs": [
+        "LIBNAME",
+        "DATA",
+        "SET (XPORT)"
+      ],
+      "classification": "duckdb_sql",
+      "sql_stage": "sql/07_xport_read.sql",
+      "inputs": [
+        "inputs/xport_read__te.parquet"
+      ],
+      "outputs": [
+        "stages/xport_read__te.parquet"
+      ],
+      "by_keys": [],
+      "notes": "XPORT table read and pass-through."
+    },
+    {
+      "step_id": "errgate_diskkeep",
+      "sas_file": "trace/instrumented/errgate_diskkeep/program.sas",
+      "sas_constructs": [
+        "DATALINES",
+        "PROC COPY",
+        "DATA (compile-time GOTO error)"
+      ],
+      "classification": "rust_stateful_step",
+      "rust_step": "errgate_diskkeep",
+      "inputs": [],
+      "outputs": [
+        "stages/errgate_diskkeep__survivor.parquet"
+      ],
+      "by_keys": [],
+      "notes": "Intentional compile-time error gate (rc=1): existing on-disk target.survivor must NOT be overwritten."
+    },
+    {
+      "step_id": "errgate_notreplaced",
+      "sas_file": "trace/instrumented/errgate_notreplaced/program.sas",
+      "sas_constructs": [
+        "DATALINES",
+        "DATA multi-output (compile-time GOTO error)"
+      ],
+      "classification": "rust_stateful_step",
+      "rust_step": "errgate_notreplaced",
+      "inputs": [],
+      "outputs": [
+        "stages/errgate_notreplaced__keeper.parquet",
+        "stages/errgate_notreplaced__fresh.parquet"
+      ],
+      "by_keys": [],
+      "notes": "Intentional compile-time error gate (rc=1): existing target.keeper preserved; new target.fresh created with 0 rows and compile-time schema (fa, fb)."
+    },
+    {
+      "step_id": "errgate_stoppedschema",
+      "sas_file": "trace/instrumented/errgate_stoppedschema/program.sas",
+      "sas_constructs": [
+        "OPTIONS NOSYNTAXCHECK",
+        "13 compile-time stopped DATA steps",
+        "KEEP=/DROP=/RENAME="
+      ],
+      "classification": "rust_stateful_step",
+      "rust_step": "errgate_stoppedschema",
+      "inputs": [],
+      "outputs": [
+        "stages/errgate_stoppedschema__keeper.parquet",
+        "stages/errgate_stoppedschema__c1.parquet",
+        "stages/errgate_stoppedschema__c2.parquet",
+        "stages/errgate_stoppedschema__c3a.parquet",
+        "stages/errgate_stoppedschema__c3b.parquet",
+        "stages/errgate_stoppedschema__c4.parquet",
+        "stages/errgate_stoppedschema__c5.parquet",
+        "stages/errgate_stoppedschema__c6.parquet",
+        "stages/errgate_stoppedschema__c7.parquet",
+        "stages/errgate_stoppedschema__c8.parquet",
+        "stages/errgate_stoppedschema__c9.parquet",
+        "stages/errgate_stoppedschema__c10.parquet",
+        "stages/errgate_stoppedschema__c11.parquet",
+        "stages/errgate_stoppedschema__c12.parquet",
+        "stages/errgate_stoppedschema__c13.parquet"
+      ],
+      "by_keys": [],
+      "notes": "Intentional compile-time error gate (rc=1): verifies all 14 zero-row compile-time schemas (c1..c13) while preserving existing keeper."
+    }
+  ]
+}

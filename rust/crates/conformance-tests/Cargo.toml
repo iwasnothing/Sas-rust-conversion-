@@ -1,0 +1,14 @@
+[package]
+name = "conformance-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+duckdb.workspace = true
+opensas-sas-compat = { path = "../opensas-sas-compat" }
+opensas-steps = { path = "../opensas-steps" }
+
+[dev-dependencies]
+tempfile.workspace = true

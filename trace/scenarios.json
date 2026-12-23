@@ -1,0 +1,14 @@
+{
+  "normal": {
+    "description": "Original sanitized OpenSAS test program fixtures.",
+    "seed": 42
+  },
+  "edge_nulls_dups": {
+    "description": "Synthetic edge cases: missing numeric/date/string values, duplicate keys, unmapped ARMCD, boundary leap-year dates, negative numbers, and trailing whitespace.",
+    "seed": 1337
+  },
+  "empty_partition": {
+    "description": "Zero-row empty input partitions verifying schema preservation and empty output handling.",
+    "seed": 9999
+  }
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "program": "errgate_diskkeep",
+    "line": 1,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_diskkeep",
+    "line": 2,
+    "level": "WARNING",
+    "message": "WARNING: Data set TARGET.SURVIVOR was not replaced because this step was stopped"
+  },
+  {
+    "program": "errgate_diskkeep",
+    "line": 3,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_notreplaced",
+    "line": 1,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_notreplaced",
+    "line": 2,
+    "level": "WARNING",
+    "message": "WARNING: Data set TARGET.KEEPER was not replaced because this step was stopped"
+  },
+  {
+    "program": "errgate_notreplaced",
+    "line": 3,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 1,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 2,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 3,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 4,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 5,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 6,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 7,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 8,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 9,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 10,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 11,
+    "level": "ERROR",
+    "message": "ERROR: The variable nope in the DROP, KEEP, or RENAME list has never been referenced"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 12,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 13,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 14,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 15,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 16,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 17,
+    "level": "ERROR",
+    "message": "ERROR: No input data sets available for WHERE statement."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 18,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 19,
+    "level": "ERROR",
+    "message": "ERROR: Character length cannot be used with numeric variable i."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 20,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 21,
+    "level": "ERROR",
+    "message": "ERROR: The LEAVE statement is not valid outside of a DO loop."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 22,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 23,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 24,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 25,
+    "level": "ERROR",
+    "message": "ERROR: label nowhere is not defined"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 26,
+    "level": "WARNING",
+    "message": "WARNING: Data set T.KEEPER was not replaced because this step was stopped"
+  },
+  {
+    "program": "errgate_stoppedschema",
+    "line": 27,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  },
+  {
+    "program": "proc_datasets",
+    "line": 2,
+    "level": "NOTE",
+    "message": "NOTE: The SAS System stopped processing this step because of errors."
+  }
+]
