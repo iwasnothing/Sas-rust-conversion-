@@ -87,6 +87,7 @@ Running our automated SAS `PROC SQL` → DuckDB SQL transpiler (`opensas-app --c
 .
 ├── .agents/skills/sas-trace-to-duckdb-rust/SKILL.md   # Reusable migration skill
 ├── UPSTREAM_PIN.json                                  # Pinned upstream opensas commit & version
+├── sas/                                               # Unmodified original 12 SAS programs (from opensas)
 ├── trace/                                             # Mode 0 traces, lineage, formats, corpus triage
 ├── graphify-out/                                      # Graphify knowledge graph & report
 ├── sdd/                                               # Modular SDD specs & test report
